@@ -24,5 +24,4 @@ def calc_instructions(data) -> int:
 
 
 def process(data: List[str]) -> (Any, Any):
-    r1, r2 = calc_instructions(data), calc_instructions([''.join(data)])
-    return r1, r2
+    return calc_instructions(data), calc_instructions([''.join(data)])
