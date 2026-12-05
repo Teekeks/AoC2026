@@ -1,5 +1,5 @@
 from typing import List, Any
-from itertools import product
+from functools import reduce
 
 
 def exec_instruction(state: int, i: str):
@@ -18,22 +18,22 @@ def exec_instruction(state: int, i: str):
         return state if v > 9999 else v
     if state > 999:
         return state
-    return int(str(state) + i) if state != 0 else int(i)
-
-
-def exec_instructions(i) -> int:
-    v = 0
-    for _i in i:
-        v = exec_instruction(v, _i)
-    return v
+    return int(str(state) + i)
 
 
 def part1(inp):
-    combs = list(product(inp, repeat=3)) + list(product(inp, repeat=2)) + [(n,) for n in inp]
-    results = set()
-    for c in combs:
-        results.add(exec_instructions(c))
-    return sum(results)
+    known = {0}
+    todo = [(n,) for n in inp]
+    while len(todo) > 0:
+        t = todo.pop(0)
+        ival = reduce(exec_instruction, t, 0)
+        if ival in known:
+            continue
+        known.add(ival)
+        if len(t) == 3:
+            continue
+        todo.extend((*t, a) for a in inp)
+    return sum(known)
 
 
 def part2(inp):
@@ -41,7 +41,7 @@ def part2(inp):
     todo = [(n,) for n in inp]
     while len(todo) > 0:
         t = todo.pop(0)
-        ival = exec_instructions(t)
+        ival = reduce(exec_instruction, t, 0)
         if ival in known:
             continue
         known.add(ival)
