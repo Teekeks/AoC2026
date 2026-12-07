@@ -1,5 +1,6 @@
 from typing import List, Any, Tuple
 from functools import reduce
+from collections import deque
 
 
 # 0 -> *
@@ -52,9 +53,9 @@ def exec_instruction(state: int, i: Tuple):
 
 def part1(inp):
     known = {0}
-    todo = [(n,) for n in inp]
+    todo = deque([(n,) for n in inp])
     while len(todo) > 0:
-        t = todo.pop(0)
+        t = todo.popleft()
         ival = reduce(exec_instruction, t, 0)
         if ival in known:
             continue
@@ -67,9 +68,9 @@ def part1(inp):
 
 def part2(inp):
     known = {0}
-    todo = [(n,) for n in inp]
+    todo = deque([(n,) for n in inp])
     while len(todo) > 0:
-        t = todo.pop(0)
+        t = todo.popleft()
         ival = reduce(exec_instruction, t, 0)
         if ival in known:
             continue
